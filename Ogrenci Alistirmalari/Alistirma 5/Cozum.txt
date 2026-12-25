@@ -1,0 +1,48 @@
+﻿OGRENCI ALISTIRMA 5 - BEKLENEN CIKTI VE COZUM (once kendin dene)
+
+===== BEKLENEN CIKTI =====
+  Foton sayisi: 158, Ray-Hit sayisi: 3136
+
+  1) Alt yaridaki foton sayisi: 86
+  2) Ikisini de iceren kure sayisi: 14
+  3) Foton #104(0.23903289, 0, 0.90211284)
+     Isin #2666(0.2701928, 0.042043723, 0.29703259)  uzaklik: 0.60733905
+
+===== 1. SORU =====
+Odanın alt yarısındaki (y < 1) fotonların sayısını bulan kodu yazınız.
+
+int sayac1 = 0;
+for (int i = 0; i < N; i++)
+    if (photons[i].y < 1) sayac1++;
+printf("  1) Alt yaridaki foton sayisi: %d\n", sayac1);
+
+===== 2. SORU =====
+Küresi içinde hem #81 hem de #152 numaralı foton bulunan ışınların sayısını bulan kodu yazınız.
+
+int sayac2 = 0;
+for (int j = 0; j < H; j++)
+    if (dist2(photons[80], hits[j]) <= radius2 && dist2(photons[151], hits[j]) <= radius2)
+        sayac2++;                         // && : iki sart da dogru olmali
+printf("  2) Ikisini de iceren kure sayisi: %d\n", sayac2);
+
+===== 3. SORU =====
+Kendisine en yakın ışına uzaklığı en büyük olan fotonu, bu ışını ve aralarındaki uzaklığı yazdıran kodu yazınız.
+
+double enBuyuk = -1.0;
+int fotonId = 0, isinId = 0;
+for (int i = 0; i < N; i++)
+{
+    double enKucuk = 1e300;               // once bu fotona en yakin isini bul
+    int yakin = 0;
+    for (int j = 0; j < H; j++)
+    {
+        double d2 = dist2(photons[i], hits[j]);
+        if (d2 < enKucuk) { enKucuk = d2; yakin = j; }
+    }
+    if (enKucuk > enBuyuk) { enBuyuk = enKucuk; fotonId = i; isinId = yakin; }
+}
+printf("  3) Foton ");
+print_Point_3D(fotonId + 1, photons[fotonId]);
+printf("\n     Isin ");
+print_Point_3D(isinId + 1, hits[isinId]);
+printf("  uzaklik: %.8g\n", std::sqrt(enBuyuk));

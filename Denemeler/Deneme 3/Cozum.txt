@@ -1,0 +1,52 @@
+﻿DENEME 3 - BEKLENEN CIKTI VE COZUM (once kendin dene)
+
+===== BEKLENEN CIKTI =====
+  Foton sayisi: 158, Ray-Hit sayisi: 3136
+
+  1) Isinlarin agirlik merkezi: (-0.00034039073, 1.0268569, 0.057080006)
+  2) #2666(0.2701928, 0.042043723, 0.29703259)  uzaklik: 0.60733905
+  3) #98(1, 0.85425472, -0.20835395)  #101(1, 0.87119114, -0.19652608)  uzaklik: 0.020657706
+
+===== 1. SORU =====
+3136 ışın noktasının (hits) ağırlık merkezini bulan kodu yazınız.
+
+Point_3D m = { 0.0, 0.0, 0.0 };
+for (int j = 0; j < H; j++)
+{
+    m.x += hits[j].x;
+    m.y += hits[j].y;
+    m.z += hits[j].z;
+}
+m.x /= H;  m.y /= H;  m.z /= H;
+printf("  1) Isinlarin agirlik merkezi: (%.8g, %.8g, %.8g)\n", m.x, m.y, m.z);
+
+===== 2. SORU =====
+#104 numaralı fotona en yakın ışını ve aralarındaki uzaklığı yazdıran kodu yazınız.
+
+double enKucuk2 = 1e300;
+int isinId = 0;
+for (int j = 0; j < H; j++)
+{
+    double d2 = dist2(photons[103], hits[j]);               // etiket 104 -> indis 103
+    if (d2 < enKucuk2) { enKucuk2 = d2; isinId = j; }
+}
+printf("  2) ");
+print_Point_3D(isinId + 1, hits[isinId]);
+printf("  uzaklik: %.8g\n", std::sqrt(enKucuk2));
+
+===== 3. SORU =====
+Birbirine en yakın iki fotonu ve aralarındaki uzaklığı yazdıran kodu yazınız.
+
+double enKucuk3 = 1e300;
+int f1 = 0, f2 = 0;
+for (int i = 0; i < N; i++)
+    for (int k = i + 1; k < N; k++)       // i + 1: foton kendisiyle karsilastirilmasin
+    {
+        double d2 = dist2(photons[i], photons[k]);
+        if (d2 < enKucuk3) { enKucuk3 = d2; f1 = i; f2 = k; }
+    }
+printf("  3) ");
+print_Point_3D(f1 + 1, photons[f1]);
+printf("  ");
+print_Point_3D(f2 + 1, photons[f2]);
+printf("  uzaklik: %.8g\n", std::sqrt(enKucuk3));

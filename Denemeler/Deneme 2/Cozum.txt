@@ -1,0 +1,52 @@
+﻿DENEME 2 - BEKLENEN CIKTI VE COZUM (once kendin dene)
+
+===== BEKLENEN CIKTI =====
+  Foton sayisi: 158, Ray-Hit sayisi: 3136
+
+  1) #17(-0.27411446, -0, -0.9630419)
+  2)
+  #81(1, 1.1219957, 0.90900594)  uzaklik: 0.16064347
+  #152(1, 1.1277514, 0.92995971)  uzaklik: 0.15131736
+  3) #20(-0.09463524, 0.28608766, -0.55373055)  isin sayisi: 38
+
+===== 1. SORU =====
+z koordinatı en küçük olan fotonu, etiketi ve koordinatlarıyla yazdıran kodu yazınız.
+
+double enKucukZ = 1e300;
+int zId = 0;
+for (int i = 0; i < N; i++)
+    if (photons[i].z < enKucukZ) { enKucukZ = photons[i].z; zId = i; }
+printf("  1) ");
+print_Point_3D(zId + 1, photons[zId]);
+printf("\n");
+
+===== 2. SORU =====
+#1500 numaralı ışının küresi içinde kalan fotonları, ışına uzaklıklarıyla birlikte yazdıran kodu yazınız.
+
+printf("  2)\n");
+for (int i = 0; i < N; i++)
+{
+    double d2 = dist2(hits[1499], photons[i]);              // etiket 1500 -> indis 1499
+    if (d2 <= radius2)
+    {
+        printf("  ");
+        print_Point_3D(i + 1, photons[i]);
+        printf("  uzaklik: %.8g\n", std::sqrt(d2));
+    }
+}
+
+===== 3. SORU =====
+En çok sayıda ışının küresi içinde kalan fotonu ve bu ışınların sayısını yazdıran kodu yazınız.
+
+int enCok = -1, enCokId = 0;
+for (int i = 0; i < N; i++)
+{
+    int sayac = 0;                        // her fotonda sifirdan basla
+    for (int j = 0; j < H; j++)
+        if (dist2(photons[i], hits[j]) <= radius2) sayac++;
+
+    if (sayac > enCok) { enCok = sayac; enCokId = i; }
+}
+printf("  3) ");
+print_Point_3D(enCokId + 1, photons[enCokId]);
+printf("  isin sayisi: %d\n", enCok);

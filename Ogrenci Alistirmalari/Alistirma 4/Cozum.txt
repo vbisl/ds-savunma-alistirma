@@ -1,0 +1,47 @@
+﻿OGRENCI ALISTIRMA 4 - BEKLENEN CIKTI VE COZUM (once kendin dene)
+
+===== BEKLENEN CIKTI =====
+  Foton sayisi: 158, Ray-Hit sayisi: 3136
+
+  1) Ortalama yukseklik: 0.99305039
+  2) #99 #101
+  Toplam: 2
+  3) #25(-0.95550632, 0.1107175, 1)  #139(0.80353427, 2, -0.94091761)  uzaklik: 3.2296708
+
+===== 1. SORU =====
+Fotonların ortalama yüksekliğini (y koordinatlarının ortalamasını) bulan kodu yazınız.
+
+double toplamY = 0.0;
+for (int i = 0; i < N; i++)
+    toplamY += photons[i].y;
+printf("  1) Ortalama yukseklik: %.8g\n", toplamY / N);
+
+===== 2. SORU =====
+#98 numaralı fotona uzaklığının karesi radius2'yi aşmayan diğer fotonların etiketlerini ve sayısını yazdıran kodu yazınız.
+
+int komsu = 0;
+printf("  2)");
+for (int i = 0; i < N; i++)
+    if (i != 97 && dist2(photons[97], photons[i]) <= radius2)   // i != 97: kendisini sayma
+    {
+        printf(" #%d", i + 1);
+        komsu++;
+    }
+printf("\n  Toplam: %d\n", komsu);
+
+===== 3. SORU =====
+Birbirine en uzak iki fotonu ve aralarındaki uzaklığı yazdıran kodu yazınız.
+
+double enBuyuk = -1.0;                    // en buyuk ararken cok kucuk basla
+int f1 = 0, f2 = 0;
+for (int i = 0; i < N; i++)
+    for (int k = i + 1; k < N; k++)
+    {
+        double d2 = dist2(photons[i], photons[k]);
+        if (d2 > enBuyuk) { enBuyuk = d2; f1 = i; f2 = k; }
+    }
+printf("  3) ");
+print_Point_3D(f1 + 1, photons[f1]);
+printf("  ");
+print_Point_3D(f2 + 1, photons[f2]);
+printf("  uzaklik: %.8g\n", std::sqrt(enBuyuk));

@@ -1,0 +1,44 @@
+﻿DENEME 1 - BEKLENEN CIKTI VE COZUM (once kendin dene)
+
+===== BEKLENEN CIKTI =====
+  Foton sayisi: 158, Ray-Hit sayisi: 3136
+
+  1) Zemindeki foton sayisi: 22
+  2) #73 fotonunu iceren kure sayisi: 32
+  3) #23 #24 #25 #26 #27 #28 #33 #34 #35 #36 #37 #38 #39 #40 #41 #102 #103 #104 #107 #108 #109 #110 #113 #115 #120
+  Toplam: 25
+
+===== 1. SORU =====
+Zemindeki (y = 0) fotonların sayısını bulan kodu yazınız.
+
+int sayac1 = 0;
+for (int i = 0; i < N; i++)
+    if (photons[i].y == 0) sayac1++;
+printf("  1) Zemindeki foton sayisi: %d\n", sayac1);
+
+===== 2. SORU =====
+#73 numaralı fotonun, kaç ışının küresi içinde kaldığını bulan kodu yazınız.
+
+int sayac2 = 0;
+for (int j = 0; j < H; j++)
+    if (dist2(photons[72], hits[j]) <= radius2) sayac2++;   // etiket 73 -> indis 72
+printf("  2) #73 fotonunu iceren kure sayisi: %d\n", sayac2);
+
+===== 3. SORU =====
+Hiçbir ışının küresine girmeyen fotonların etiketlerini ve toplam sayısını yazdıran kodu yazınız.
+
+int disarida = 0;
+printf("  3)");
+for (int i = 0; i < N; i++)
+{
+    int sayac3 = 0;                       // her fotonda sifirdan basla
+    for (int j = 0; j < H; j++)
+        if (dist2(photons[i], hits[j]) <= radius2) sayac3++;
+
+    if (sayac3 == 0)
+    {
+        printf(" #%d", i + 1);
+        disarida++;
+    }
+}
+printf("\n  Toplam: %d\n", disarida);

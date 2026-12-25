@@ -1,0 +1,50 @@
+﻿OGRENCI ALISTIRMA 1 - BEKLENEN CIKTI VE COZUM (once kendin dene)
+
+===== BEKLENEN CIKTI =====
+  Foton sayisi: 158, Ray-Hit sayisi: 3136
+
+  1) Tavandaki foton sayisi: 32
+  2) #51(0.81818181, 2, -0.94917804)  uzaklik: 0.016816216
+  3) #29 #106 #114
+  Toplam: 3
+
+===== 1. SORU =====
+Tavandaki (y = 2) fotonların sayısını bulan kodu yazınız.
+
+int sayac1 = 0;
+for (int i = 0; i < N; i++)
+    if (photons[i].y == 2) sayac1++;
+printf("  1) Tavandaki foton sayisi: %d\n", sayac1);
+
+===== 2. SORU =====
+#139 numaralı fotona en yakın ışını ve aralarındaki uzaklığı yazdıran kodu yazınız.
+
+double enKucuk = 1e300;
+int isinId = 0;
+for (int j = 0; j < H; j++)
+{
+    double d2 = dist2(photons[138], hits[j]);               // etiket 139 -> indis 138
+    if (d2 < enKucuk) { enKucuk = d2; isinId = j; }
+}
+printf("  2) ");
+print_Point_3D(isinId + 1, hits[isinId]);
+printf("  uzaklik: %.8g\n", std::sqrt(enKucuk));
+
+===== 3. SORU =====
+Tam olarak 1 ışının küresi içinde kalan fotonların etiketlerini ve toplam sayısını yazdıran kodu yazınız.
+
+int toplam = 0;
+printf("  3)");
+for (int i = 0; i < N; i++)
+{
+    int sayac3 = 0;                       // her fotonda sifirdan basla
+    for (int j = 0; j < H; j++)
+        if (dist2(photons[i], hits[j]) <= radius2) sayac3++;
+
+    if (sayac3 == 1)
+    {
+        printf(" #%d", i + 1);
+        toplam++;
+    }
+}
+printf("\n  Toplam: %d\n", toplam);

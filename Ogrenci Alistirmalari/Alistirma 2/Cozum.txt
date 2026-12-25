@@ -1,0 +1,53 @@
+﻿OGRENCI ALISTIRMA 2 - BEKLENEN CIKTI VE COZUM (once kendin dene)
+
+===== BEKLENEN CIKTI =====
+  Foton sayisi: 158, Ray-Hit sayisi: 3136
+
+  1) Sol duvardaki foton sayisi: 35
+  2) #1596(-0.024995068, 0.97500491, 0.38141701)  uzaklik: 0.066834404
+  3) Kuresi bos olan isin sayisi: 1990
+
+===== 1. SORU =====
+Sol duvardaki (x = -1) fotonların sayısını bulan kodu yazınız.
+
+int sayac1 = 0;
+for (int i = 0; i < N; i++)
+    if (photons[i].x == -1) sayac1++;
+printf("  1) Sol duvardaki foton sayisi: %d\n", sayac1);
+
+===== 2. SORU =====
+Fotonların ağırlık merkezine en yakın ışını ve uzaklığını yazdıran kodu yazınız.
+
+Point_3D m = { 0.0, 0.0, 0.0 };            // agirlik merkezi: hocanin ornek koduyla ayni
+for (int i = 0; i < N; i++)
+{
+    m.x += photons[i].x;
+    m.y += photons[i].y;
+    m.z += photons[i].z;
+}
+m.x /= N;  m.y /= N;  m.z /= N;
+
+double enKucuk = 1e300;
+int isinId = 0;
+for (int j = 0; j < H; j++)               // bu kez fotonlari degil, isinlari gez
+{
+    double d2 = dist2(m, hits[j]);
+    if (d2 < enKucuk) { enKucuk = d2; isinId = j; }
+}
+printf("  2) ");
+print_Point_3D(isinId + 1, hits[isinId]);
+printf("  uzaklik: %.8g\n", std::sqrt(enKucuk));
+
+===== 3. SORU =====
+Küresi içinde hiç foton bulunmayan ışınların sayısını bulan kodu yazınız.
+
+int bosKure = 0;
+for (int j = 0; j < H; j++)               // disarida isinlar
+{
+    int sayac3 = 0;                       // her isinda sifirdan basla
+    for (int i = 0; i < N; i++)           // iceride fotonlar
+        if (dist2(photons[i], hits[j]) <= radius2) sayac3++;
+
+    if (sayac3 == 0) bosKure++;
+}
+printf("  3) Kuresi bos olan isin sayisi: %d\n", bosKure);

@@ -1,0 +1,48 @@
+﻿OGRENCI ALISTIRMA 3 - BEKLENEN CIKTI VE COZUM (once kendin dene)
+
+===== BEKLENEN CIKTI =====
+  Foton sayisi: 158, Ray-Hit sayisi: 3136
+
+  1) Sag yaridaki foton sayisi: 77
+  2) #116(0.88768566, 0.28791195, 1)  uzaklik: 3.2084105
+  3) En cok foton sayisi: 6
+  #716 #717 #772 #773 #829 #830 #884 #885 #886 #942
+
+===== 1. SORU =====
+Odanın sağ yarısındaki (x > 0) fotonların sayısını bulan kodu yazınız.
+
+int sayac1 = 0;
+for (int i = 0; i < N; i++)
+    if (photons[i].x > 0) sayac1++;
+printf("  1) Sag yaridaki foton sayisi: %d\n", sayac1);
+
+===== 2. SORU =====
+#1 numaralı ışına en uzak fotonu ve aralarındaki uzaklığı yazdıran kodu yazınız.
+
+double enBuyuk = -1.0;                    // en buyuk ararken cok kucuk basla
+int fotonId = 0;
+for (int i = 0; i < N; i++)
+{
+    double d2 = dist2(hits[0], photons[i]);                 // etiket 1 -> indis 0
+    if (d2 > enBuyuk) { enBuyuk = d2; fotonId = i; }
+}
+printf("  2) ");
+print_Point_3D(fotonId + 1, photons[fotonId]);
+printf("  uzaklik: %.8g\n", std::sqrt(enBuyuk));
+
+===== 3. SORU =====
+Bir ışının küresinde en çok kaç foton bulunduğunu ve bu sayıya ulaşan ışınların etiketlerini yazdıran kodu yazınız.
+
+std::vector<int> adet(H, 0);              // adet[j] = j. isinin kuresindeki foton sayisi
+int enCok = 0;
+for (int j = 0; j < H; j++)
+{
+    for (int i = 0; i < N; i++)
+        if (dist2(photons[i], hits[j]) <= radius2) adet[j]++;
+
+    if (adet[j] > enCok) enCok = adet[j];
+}
+printf("  3) En cok foton sayisi: %d\n ", enCok);
+for (int j = 0; j < H; j++)               // ikinci tur: bu sayiya ulasan herkesi yaz
+    if (adet[j] == enCok) printf(" #%d", j + 1);
+printf("\n");
